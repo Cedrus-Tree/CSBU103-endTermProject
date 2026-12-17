@@ -1,0 +1,55 @@
+[gd_scene load_steps=4 format=3 uid="uid://byoei0flhvsjb"]
+
+[ext_resource type="Texture2D" uid="uid://03b8py1tfpja" path="res://assets/Gray.png" id="1_epr21"]
+[ext_resource type="Script" path="res://Scenes/Main/Main.gd" id="1_mc4ey"]
+[ext_resource type="LabelSettings" uid="uid://dgk1aixpe0a63" path="res://assets/LG_Title_96.tres" id="2_4ap5a"]
+
+[node name="Main" type="Control" node_paths=PackedStringArray("level_button_grid")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_mc4ey")
+level_button_grid = NodePath("MarginContainer/VBoxContainer/LevelButtonGrid")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_epr21")
+stretch_mode = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 0
+text = "SOKOBAN (ISH)"
+label_settings = ExtResource("2_4ap5a")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LevelButtonGrid" type="GridContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 12
+columns = 6

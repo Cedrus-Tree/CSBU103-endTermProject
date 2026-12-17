@@ -1,0 +1,60 @@
+[gd_scene load_steps=5 format=3 uid="uid://b61xw4j2wkt0k"]
+
+[ext_resource type="Texture2D" uid="uid://7rraa1n6vfq3" path="res://assets/blue_panel.png" id="1_wfqmq"]
+[ext_resource type="Script" path="res://Scenes/LevelButton/LevelButton.gd" id="2_o51k6"]
+[ext_resource type="LabelSettings" uid="uid://bda7pgp6daf10" path="res://assets/GM_white_32.tres" id="2_sssxp"]
+[ext_resource type="Texture2D" uid="uid://5gn0j6a0vjyn" path="res://assets/green_checkmark.png" id="3_fkk26"]
+
+[node name="LevelButton" type="NinePatchRect" node_paths=PackedStringArray("check_mark", "level_label")]
+custom_minimum_size = Vector2(64, 64)
+offset_right = 40.0
+offset_bottom = 40.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 0
+texture = ExtResource("1_wfqmq")
+patch_margin_left = 10
+patch_margin_top = 10
+patch_margin_right = 10
+patch_margin_bottom = 10
+script = ExtResource("2_o51k6")
+check_mark = NodePath("MarginContainer/TextureRect")
+level_label = NodePath("LevelLabel")
+
+[node name="LevelLabel" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -18.0
+offset_right = 20.0
+offset_bottom = 18.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "00
+"
+label_settings = ExtResource("2_sssxp")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+texture = ExtResource("3_fkk26")

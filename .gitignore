@@ -1,0 +1,5 @@
+node_modules/
+godot/.godot/
+.wrangler/
+.dev.vars
+public/game/index.wasm.br

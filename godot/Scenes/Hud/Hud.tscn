@@ -1,0 +1,80 @@
+[gd_scene load_steps=3 format=3 uid="uid://byrelfyly3551"]
+
+[ext_resource type="Script" path="res://Scenes/Hud/Hud.gd" id="1_df1l3"]
+[ext_resource type="LabelSettings" uid="uid://bda7pgp6daf10" path="res://assets/GM_white_32.tres" id="2_50b7i"]
+
+[node name="Hud" type="Control" node_paths=PackedStringArray("level_label", "moves_label", "best_label")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_df1l3")
+level_label = NodePath("MarginContainer/VBoxContainer/HBoxContainer/Level")
+moves_label = NodePath("MarginContainer/VBoxContainer/HBoxContainer2/Moves")
+best_label = NodePath("MarginContainer/VBoxContainer/HBoxContainer3/Best")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+text = "Level"
+label_settings = ExtResource("2_50b7i")
+vertical_alignment = 1
+
+[node name="Level" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "01"
+label_settings = ExtResource("2_50b7i")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer2"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+text = "Moves"
+label_settings = ExtResource("2_50b7i")
+vertical_alignment = 1
+
+[node name="Moves" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+text = "0"
+label_settings = ExtResource("2_50b7i")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer3"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+text = "Best
+"
+label_settings = ExtResource("2_50b7i")
+vertical_alignment = 1
+
+[node name="Best" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer3"]
+layout_mode = 2
+text = "0"
+label_settings = ExtResource("2_50b7i")
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sokoban</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Sokoban</h1>
+    <div class="user">
+      <button type="button" id="login-btn" class="btn small">Login</button>
+      <span id="user-box" hidden>
+        <strong id="username"></strong>
+        <button type="button" id="logout-btn" class="btn small">Logout</button>
+      </span>
+    </div>
+  </header>
+
+  <main class="container layout">
+    <section class="card game-card">
+      <div class="game-frame">
+        <iframe id="game" title="Sokoban game" allow="autoplay; fullscreen"></iframe>
+      </div>
+      <p class="hint">
+        Click the game first. Move: <kbd>W A S D</kbd> / arrow keys &middot;
+        Restart: <kbd>R</kbd> &middot; Level select: <kbd>Q</kbd>
+      </p>
+      <p id="save-status" class="message"></p>
+    </section>
+
+    <aside>
+      <section class="card">
+        <h2>My progress</h2>
+        <p id="summary">Loading...</p>
+        <p id="guest-note" class="note" hidden>
+          Playing as a guest. Your progress is only saved in this browser.
+          <a href="#" id="guest-login-link">Log in</a> to save it to your account.
+        </p>
+        <div class="scroll">
+          <table>
+            <thead><tr><th>Level</th><th>Best moves</th></tr></thead>
+            <tbody id="progress"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Leaderboard</h2>
+        <table>
+          <thead><tr><th>#</th><th>Player</th><th>Levels</th><th>Moves</th></tr></thead>
+          <tbody id="leaderboard"></tbody>
+        </table>
+      </section>
+    </aside>
+  </main>
+
+  <div id="auth-overlay" class="overlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-label="Login or register">
+      <button type="button" id="close-overlay" class="close" aria-label="Close">&times;</button>
+      <div class="tabs">
+        <button type="button" class="tab active" data-mode="login">Login</button>
+        <button type="button" class="tab" data-mode="register">Register</button>
+      </div>
+
+      <form id="auth-form">
+        <label for="auth-username">Username</label>
+        <input id="auth-username" name="username" autocomplete="username" required
+               minlength="3" maxlength="20" pattern="[A-Za-z0-9_]+">
+
+        <label for="auth-password">Password</label>
+        <input id="auth-password" name="password" type="password" autocomplete="current-password"
+               required minlength="6" maxlength="100">
+
+        <p id="auth-message" class="message" role="alert"></p>
+        <button type="submit" id="submit-btn" class="btn">Login</button>
+      </form>
+      <p class="note">Optional: log in to save your progress and appear on the leaderboard.</p>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sokoban",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
+
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "sokoban",
+      "database_id": "f8601e9a-799f-4311-99c4-98c039cb1ffe"
+    }
+  ],
+
+  "vars": {
+    "PBKDF2_ITERATIONS": "100000"
+  },
+
+  "observability": { "enabled": true }
+}

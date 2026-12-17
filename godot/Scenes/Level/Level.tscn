@@ -1,0 +1,57 @@
+[gd_scene load_steps=7 format=3 uid="uid://di0s314c7pcdb"]
+
+[ext_resource type="TileSet" uid="uid://cqyrl1nke0pbl" path="res://Resources/Tiles.tres" id="1_6dso3"]
+[ext_resource type="Script" path="res://Scenes/Level/Level.gd" id="1_ufsqd"]
+[ext_resource type="Texture2D" uid="uid://d2u28ih8wx81f" path="res://assets/Purple.png" id="2_5n07e"]
+[ext_resource type="PackedScene" uid="uid://cxcic36mghfgv" path="res://Scenes/Player/Player.tscn" id="3_pbyiv"]
+[ext_resource type="PackedScene" uid="uid://byrelfyly3551" path="res://Scenes/Hud/Hud.tscn" id="4_fuqfs"]
+[ext_resource type="PackedScene" uid="uid://cb3vrj2j7msfe" path="res://Scenes/GameOverUi/GameOverUi.tscn" id="5_5puhc"]
+
+[node name="Level" type="Node2D" node_paths=PackedStringArray("floor_tiles", "wall_tiles", "target_tiles", "box_tiles", "tiles_holder", "player", "camera_2d")]
+script = ExtResource("1_ufsqd")
+floor_tiles = NodePath("Tile/Floor")
+wall_tiles = NodePath("Tile/Wall")
+target_tiles = NodePath("Tile/Targets")
+box_tiles = NodePath("Tile/Boxs")
+tiles_holder = NodePath("Tile")
+player = NodePath("Player")
+camera_2d = NodePath("Camera2D")
+
+[node name="Tile" type="Node2D" parent="."]
+visible = false
+
+[node name="Floor" type="TileMapLayer" parent="Tile"]
+tile_set = ExtResource("1_6dso3")
+
+[node name="Wall" type="TileMapLayer" parent="Tile"]
+tile_set = ExtResource("1_6dso3")
+
+[node name="Targets" type="TileMapLayer" parent="Tile"]
+tile_set = ExtResource("1_6dso3")
+
+[node name="Boxs" type="TileMapLayer" parent="Tile"]
+tile_set = ExtResource("1_6dso3")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(1.5, 1.5)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_5n07e")
+stretch_mode = 1
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="."]
+
+[node name="Hud" parent="CanvasLayer2" instance=ExtResource("4_fuqfs")]
+
+[node name="GameOverUi" parent="CanvasLayer2" instance=ExtResource("5_5puhc")]
+
+[node name="Player" parent="." instance=ExtResource("3_pbyiv")]
+visible = false

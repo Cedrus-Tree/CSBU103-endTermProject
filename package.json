@@ -1,0 +1,15 @@
+{
+  "name": "sokoban-web",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/compress-wasm.js",
+    "dev": "npm run build && wrangler dev",
+    "deploy": "npm run build && wrangler deploy",
+    "db:init": "wrangler d1 execute sokoban --remote --file=schema.sql",
+    "db:init:local": "wrangler d1 execute sokoban --local --file=schema.sql"
+  },
+  "devDependencies": {
+    "wrangler": "^4.175.0"
+  }
+}

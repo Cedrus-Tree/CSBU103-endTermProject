@@ -1,0 +1,21 @@
+[gd_resource type="TileSet" load_steps=3 format=3 uid="uid://cqyrl1nke0pbl"]
+
+[ext_resource type="Texture2D" uid="uid://cfvi5apxa744t" path="res://assets/spritesheet.png" id="1_rphxp"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_cr505"]
+texture = ExtResource("1_rphxp")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+6:0/0 = 0
+7:0/0 = 0
+8:0/0 = 0
+9:0/0 = 0
+
+[resource]
+tile_size = Vector2i(32, 32)
+sources/0 = SubResource("TileSetAtlasSource_cr505")
